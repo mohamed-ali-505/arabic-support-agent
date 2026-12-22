@@ -20,6 +20,11 @@ TODAY = date(2026, 12, 20)
 CHANGED_MIND_DAYS = 14
 DEFECT_DAYS = 30
 REFUND_REVIEW_LIMIT = 5000  # EGP. Above this, a human approves the return.
+DELIVERY_DAYS = {  # working days, by governorate used in the orders
+    **dict.fromkeys(["القاهرة", "الجيزة"], (2, 3)),
+    **dict.fromkeys(["الإسكندرية", "الدقهلية", "الغربية", "بورسعيد"], (3, 5)),
+    **dict.fromkeys(["أسيوط", "سوهاج", "البحر الأحمر"], (5, 7)),
+}
 MAX_FAILED_CHECKS = 3  # wrong order/phone pairs in one conversation before a human takes over
 
 PROVIDERS = {
@@ -39,7 +44,7 @@ PROVIDERS = {
         "model": "gemma4:e2b",
     },
 }
-LLM_PROVIDER = os.getenv("LLM_PROVIDER") or "ollama_cloud"
+LLM_PROVIDER = os.getenv("LLM_PROVIDER") or "gemini"
 LLM_MODEL = os.getenv("LLM_MODEL") or PROVIDERS[LLM_PROVIDER]["model"]
-LLM_MIN_INTERVAL = float(os.getenv("LLM_MIN_INTERVAL") or 1)
+LLM_MIN_INTERVAL = float(os.getenv("LLM_MIN_INTERVAL") or 5)
 HANDOFF_WEBHOOK_URL = os.getenv("HANDOFF_WEBHOOK_URL") or ""

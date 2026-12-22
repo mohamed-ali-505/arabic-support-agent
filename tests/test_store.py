@@ -4,12 +4,7 @@ import pytest
 
 from src import config
 from src.make_orders import make_orders
-from src.store import Store, check_return
-
-
-@pytest.fixture
-def store(tmp_path):
-    return Store(tmp_path / "test.db")
+from src.store import check_return
 
 
 def order(**changes):
@@ -69,3 +64,10 @@ def test_policy_documents_match_the_rules_in_code():
     assert f"خلال {config.CHANGED_MIND_DAYS} يوم" in returns
     assert f"خلال {config.DEFECT_DAYS} يوم" in returns
     assert f"أكبر من {config.REFUND_REVIEW_LIMIT} جنيه" in refunds
+
+
+def test_delivery_days_match_the_policy():
+    text = (config.POLICY_DIR / "shipping_time.md").read_text()
+    for low, high in set(config.DELIVERY_DAYS.values()):
+        assert f"من {low} إلى {high} أيام عمل" in text
+    assert {o["governorate"] for o in make_orders()} <= set(config.DELIVERY_DAYS)
