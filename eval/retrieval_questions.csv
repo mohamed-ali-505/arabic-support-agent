@@ -1,0 +1,45 @@
+question,doc,style
+الأوردر بياخد قد ايه لحد ما يوصل اسكندرية؟,shipping_time,arabic
+لو طلبت النهارده هيوصلني امتى في سوهاج؟,shipping_time,arabic
+هو يوم الجمعة محسوب في أيام التوصيل؟,shipping_time,arabic
+المندوب جه وأنا مش في البيت هيرجع تاني؟,shipping_time,arabic
+التوصيل بكام للمنصورة؟,shipping_fees,arabic
+امتى الشحن يبقى ببلاش؟,shipping_fees,arabic
+بتبعتوا السعودية؟,shipping_fees,arabic
+ينفع أرجع حاجة اشتريتها ومعجبتنيش؟,returns,arabic
+قدامي كام يوم عشان أرجع المنتج؟,returns,arabic
+الجهاز جالي بايظ أعمل ايه؟,returns,arabic
+مين اللي هييجي ياخد المرتجع مني وبكام؟,returns,arabic
+ينفع أرجع كارت الهدايا؟,non_returnable,arabic
+اشتريت حاجة من التصفية وعايز أرجعها ينفع؟,non_returnable,arabic
+الفلوس هترجعلي بعد قد ايه؟,refunds,arabic
+دفعت كاش وهترجعولي الفلوس ازاي؟,refunds,arabic
+هترجعولي تمن الشحن كمان؟,refunds,arabic
+ينفع أبدل اللون بلون تاني؟,exchange,arabic
+لو بدلت بحاجة أغلى أدفع الفرق؟,exchange,arabic
+اللابتوب عليه ضمان قد ايه؟,warranty,arabic
+وقع مني الموبايل واتكسر الضمان هيصلحه؟,warranty,arabic
+السماعة ضمانها كام شهر؟,warranty,arabic
+التصليح في الضمان بياخد كام يوم؟,warranty_claim,arabic
+لو معرفتوش تصلحوا الجهاز هتعملوا ايه؟,warranty_claim,arabic
+الداتا اللي على الجهاز هتتمسح في الصيانة؟,warranty_claim,arabic
+ينفع أدفع لما الأوردر يوصل؟,payment,arabic
+الفلوس اتسحبت من الفيزا والطلب متأكدش,payment,arabic
+في حد أقصى للدفع كاش؟,payment,arabic
+عندكم تقسيط من غير فوايد؟,installments,arabic
+أقل مبلغ أقدر أقسطه كام؟,installments,arabic
+ينفع ألغي الطلب بعد ما اتشحن؟,cancellation,arabic
+عايز أغير العنوان قبل ما الأوردر يطلع ينفع؟,cancellation,arabic
+بتشتغلوا لحد الساعة كام؟,support_privacy,arabic
+عندكم فرع أروح أستلم منه؟,support_privacy,arabic
+التوصل بياخد كم يووم في القاهره,shipping_time,typo
+عاوز ارجغ المنتح خلال كام يوم,returns,typo
+الظمان بتاع الشاشه قد اي,warranty,typo
+ينفع التقصيط ع سنه,installments,typo
+مصاريف الشحم كام,shipping_fees,typo
+el delivery byakhod kam yom?,shipping_time,franco
+momken arga3 el montag b3d ma fata7to?,returns,franco
+el daman bta3 el mobile ad eh?,warranty,franco
+3andoko taqseet?,installments,franco
+el shipping b kam l eskendreya?,shipping_fees,franco
+fe far3 a2dar aroo7lo?,support_privacy,franco

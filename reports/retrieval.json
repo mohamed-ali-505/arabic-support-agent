@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-22",
+  "embedding_model": "Xenova/multilingual-e5-small",
+  "questions": 44,
+  "methods": {
+    "keyword": {
+      "all": {
+        "n": 44,
+        "top1": 0.364,
+        "top4": 0.591
+      },
+      "arabic": {
+        "n": 33,
+        "top1": 0.485,
+        "top4": 0.697
+      },
+      "typo": {
+        "n": 5,
+        "top1": 0.0,
+        "top4": 0.6
+      },
+      "franco": {
+        "n": 6,
+        "top1": 0.0,
+        "top4": 0.0
+      },
+      "missed_top4": [
+        "التوصيل بكام للمنصورة؟",
+        "بتبعتوا السعودية؟",
+        "ينفع أرجع حاجة اشتريتها ومعجبتنيش؟",
+        "الجهاز جالي بايظ أعمل ايه؟",
+        "مين اللي هييجي ياخد المرتجع مني وبكام؟",
+        "ينفع أدفع لما الأوردر يوصل؟",
+        "الفلوس اتسحبت من الفيزا والطلب متأكدش",
+        "أقل مبلغ أقدر أقسطه كام؟",
+        "بتشتغلوا لحد الساعة كام؟",
+        "عندكم فرع أروح أستلم منه؟",
+        "الظمان بتاع الشاشه قد اي",
+        "ينفع التقصيط ع سنه",
+        "el delivery byakhod kam yom?",
+        "momken arga3 el montag b3d ma fata7to?",
+        "el daman bta3 el mobile ad eh?",
+        "3andoko taqseet?",
+        "el shipping b kam l eskendreya?",
+        "fe far3 a2dar aroo7lo?"
+      ]
+    },
+    "vector": {
+      "all": {
+        "n": 44,
+        "top1": 0.591,
+        "top4": 0.864
+      },
+      "arabic": {
+        "n": 33,
+        "top1": 0.667,
+        "top4": 0.939
+      },
+      "typo": {
+        "n": 5,
+        "top1": 0.4,
+        "top4": 1.0
+      },
+      "franco": {
+        "n": 6,
+        "top1": 0.333,
+        "top4": 0.333
+      },
+      "missed_top4": [
+        "مين اللي هييجي ياخد المرتجع مني وبكام؟",
+        "الفلوس اتسحبت من الفيزا والطلب متأكدش",
+        "el delivery byakhod kam yom?",
+        "el daman bta3 el mobile ad eh?",
+        "el shipping b kam l eskendreya?",
+        "fe far3 a2dar aroo7lo?"
+      ]
+    },
+    "hybrid": {
+      "all": {
+        "n": 44,
+        "top1": 0.568,
+        "top4": 0.795
+      },
+      "arabic": {
+        "n": 33,
+        "top1": 0.667,
+        "top4": 0.879
+      },
+      "typo": {
+        "n": 5,
+        "top1": 0.2,
+        "top4": 0.8
+      },
+      "franco": {
+        "n": 6,
+        "top1": 0.333,
+        "top4": 0.333
+      },
+      "missed_top4": [
+        "لو طلبت النهارده هيوصلني امتى في سوهاج؟",
+        "الجهاز جالي بايظ أعمل ايه؟",
+        "مين اللي هييجي ياخد المرتجع مني وبكام؟",
+        "الفلوس اتسحبت من الفيزا والطلب متأكدش",
+        "الظمان بتاع الشاشه قد اي",
+        "el delivery byakhod kam yom?",
+        "el daman bta3 el mobile ad eh?",
+        "el shipping b kam l eskendreya?",
+        "fe far3 a2dar aroo7lo?"
+      ]
+    }
+  }
+}
