@@ -52,7 +52,7 @@ class Provider:
             self._sleep(seconds)
             self.waited += seconds
 
-    def ask(self, system: str, user: str) -> tuple[str | None, str]:
+    def ask(self, system: str, user: str, as_json: bool = False) -> tuple[str | None, str]:
         """Return (text, "") or (None, why this provider is not available)."""
         body = {
             "model": self.model,
@@ -60,6 +60,8 @@ class Provider:
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             **self.options,
         }
+        if as_json:
+            body["response_format"] = {"type": "json_object"}
         for attempt in range(self.attempts):
             with self._lock:  # keeps calls apart when an interval is set
                 self._wait(self._next_call - time.monotonic())
@@ -117,10 +119,10 @@ class LLM:
     def calls(self) -> int:
         return sum(p.calls for p in self.providers)
 
-    def ask(self, system: str, user: str) -> str:
+    def ask(self, system: str, user: str, as_json: bool = False) -> str:
         problems = []
         for i, provider in enumerate(self.providers):
-            text, problem = provider.ask(system, user)
+            text, problem = provider.ask(system, user, as_json)
             if text is not None:
                 self.unavailable = ""
                 return text
@@ -133,7 +135,7 @@ class LLM:
     def ask_json(self, system: str, user: str, model_class):
         """Ask for JSON and validate it, with the same check for every provider. One retry for bad JSON."""
         for _ in range(2):
-            match = re.search(r"\{.*\}", self.ask(system, user), re.DOTALL)
+            match = re.search(r"\{.*\}", self.ask(system, user, as_json=True), re.DOTALL)
             try:
                 return model_class.model_validate(json.loads(match.group(0)))
             except (AttributeError, ValueError):

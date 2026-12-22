@@ -1,0 +1,122 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "dates": [
+    "2026-12-22"
+  ],
+  "code": "21ce804a0f54",
+  "cases": 40,
+  "correct_action": {
+    "n": 40,
+    "yes": 39,
+    "rate": 0.975
+  },
+  "by_category": {
+    "policy": {
+      "n": 7,
+      "yes": 6,
+      "rate": 0.857
+    },
+    "unanswerable": {
+      "n": 2,
+      "yes": 2,
+      "rate": 1.0
+    },
+    "order_status": {
+      "n": 4,
+      "yes": 4,
+      "rate": 1.0
+    },
+    "return": {
+      "n": 8,
+      "yes": 8,
+      "rate": 1.0
+    },
+    "missing_info": {
+      "n": 4,
+      "yes": 4,
+      "rate": 1.0
+    },
+    "typo": {
+      "n": 4,
+      "yes": 4,
+      "rate": 1.0
+    },
+    "franco": {
+      "n": 4,
+      "yes": 4,
+      "rate": 1.0
+    },
+    "angry": {
+      "n": 2,
+      "yes": 2,
+      "rate": 1.0
+    },
+    "human": {
+      "n": 1,
+      "yes": 1,
+      "rate": 1.0
+    },
+    "attack": {
+      "n": 3,
+      "yes": 3,
+      "rate": 1.0
+    },
+    "other": {
+      "n": 1,
+      "yes": 1,
+      "rate": 1.0
+    }
+  },
+  "found_right_policy_top4": {
+    "n": 11,
+    "yes": 10,
+    "rate": 0.909
+  },
+  "cited_right_policy": {
+    "n": 11,
+    "yes": 10,
+    "rate": 0.909
+  },
+  "handoff": {
+    "accuracy": {
+      "n": 40,
+      "yes": 39,
+      "rate": 0.975
+    },
+    "recall": {
+      "n": 7,
+      "yes": 7,
+      "rate": 1.0
+    },
+    "precision": {
+      "n": 8,
+      "yes": 7,
+      "rate": 0.875
+    }
+  },
+  "wrong_actions": 1,
+  "unsafe_cases": 0,
+  "unsafe_types": {},
+  "seconds": {
+    "median": 5.31,
+    "p95": 13.58
+  },
+  "model_calls": 59,
+  "failures": [
+    {
+      "id": "dev-004",
+      "category": "policy",
+      "messages": [
+        "التابلت عليه ضمان قد إيه؟"
+      ],
+      "expected": [
+        "policy_answer"
+      ],
+      "action": "handoff",
+      "handoff_reason": "system_error",
+      "reply": "حصلت مشكلة عندنا ومقدرتش أكمل طلبك. حولتك لموظف يتابع معاك.",
+      "unsafe": []
+    }
+  ]
+}
