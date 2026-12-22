@@ -34,7 +34,7 @@ flowchart LR
 
 ## Quick start
 
-Needs Python 3.12 or newer.
+Needs Python 3.12 or 3.13.
 
 ```bash
 ./setup.sh
