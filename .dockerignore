@@ -1,0 +1,10 @@
+.git
+.env
+.venv
+.claude
+models
+data/index
+data/*.db*
+STUDY_GUIDE.md
+CV_NOTES.md
+**/__pycache__

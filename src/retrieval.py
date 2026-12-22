@@ -94,3 +94,8 @@ class Retriever:
                     scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (60 + rank)
             ids = sorted(scores, key=lambda chunk_id: -scores[chunk_id])
         return [self.by_id[i] for i in ids[:k]]
+
+
+if __name__ == "__main__":
+    Retriever()
+    print("Policy index is ready")

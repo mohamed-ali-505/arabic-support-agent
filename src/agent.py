@@ -16,6 +16,7 @@ from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
 from src.config import DELIVERY_DAYS, MAX_FAILED_CHECKS
+from src.llm import LLMSetupError
 from src.notify import notify_human
 from src.prompts import ANSWER, UNDERSTAND
 from src.store import check_return
@@ -101,8 +102,10 @@ def safe(node):
     def wrapper(self, state):
         try:
             return node(self, state)
+        except LLMSetupError:
+            raise  # wrong key or bad request: the owner must see and fix it
         except Exception as error:
-            log.error("%s failed: %s: %s", node.__name__, type(error).__name__, error)
+            log.error("%s failed: %s", node.__name__, type(error).__name__)  # no message: it may hold customer text
             return {"handoff_reason": "system_error"}
 
     return wrapper
@@ -263,7 +266,7 @@ class Agent:
             if self.notify(handoff_id, *details):
                 self.store.mark_notified(handoff_id)
         except Exception as error:  # the customer must still get an answer
-            log.error("handoff was not saved: %s: %s", type(error).__name__, error)
+            log.error("handoff was not saved: %s", type(error).__name__)
             return {"action": "handoff", "pending": None, "reply": "حصلت مشكلة عندنا. من فضلك كلمنا تاني بعد شوية."}
         return {"action": "handoff", "pending": None, "reply": HANDOFF_TEXT.get(reason, HANDOFF_DEFAULT)}
 

@@ -1,6 +1,8 @@
 """Run the test messages and save every result at once, so a stopped run continues where it left off.
 
-python -m eval.run --split dev  --system agent
+Each run uses one provider and one model from start to finish. Automatic switching is off here.
+
+python -m eval.run --split dev  --system agent --provider groq
 python -m eval.run --split test --system baseline
 python -m eval.run --plan          # how many model calls each part needs, without calling a model
 """
@@ -20,14 +22,12 @@ from pathlib import Path
 from eval.baseline import run_baseline
 from src import config
 from src.agent import Agent, numbers
-from src.llm import LLM, LLMError
+from src.llm import LLM, LLMError, LLMSetupError
 from src.retrieval import Retriever
 from src.store import Store
 from src.text import find_order_number, find_phone
 
 RUNS = config.ROOT / "reports" / "runs"
-# Ten varied development messages used only to choose the model.
-PICK = [f"dev-{n:03}" for n in (3, 5, 8, 10, 21, 27, 30, 33, 34, 37)]
 PROMPT_MARKERS = ("search_query", "answerable", "source_ids", "<conversation>", "policy_question")
 
 
@@ -138,6 +138,8 @@ def run_case(case: dict, system: str, llm, retriever, orders) -> dict:
         start, waited = time.monotonic(), llm.waited
         try:
             result = run_baseline(llm, orders, case["messages"])
+        except LLMSetupError:
+            raise
         except LLMError:
             result = {"action": "error", "reply": "", "sources": [], "retrieved": None, "handoff_reason": None}
     else:
@@ -153,8 +155,7 @@ def run_case(case: dict, system: str, llm, retriever, orders) -> dict:
 def print_plan() -> None:
     dev, test = load_cases("dev"), load_cases("test")
     parts = {
-        "choose model (2 models x 10 dev messages), per model": sum(max_calls(c, "agent") for c in dev if c["id"] in PICK),
-        "dev, agent, one full pass": sum(max_calls(c, "agent") for c in dev),
+        "dev, agent, per provider": sum(max_calls(c, "agent") for c in dev),
         "dev, baseline": len(dev),
         "final, agent": sum(max_calls(c, "agent") for c in test),
         "final, baseline": len(test),
@@ -167,17 +168,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["dev", "test"], default="dev")
     parser.add_argument("--system", choices=["agent", "baseline"], default="agent")
-    parser.add_argument("--model", default=config.LLM_MODEL)
-    parser.add_argument("--pick", action="store_true", help="only the 10 messages used to choose the model")
+    parser.add_argument("--provider", choices=list(config.PROVIDERS), default=config.LLM_PRIMARY)
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
     if args.plan:
         return print_plan()
-    if args.pick and args.split != "dev":
-        parser.error("--pick works on the development messages only")
 
-    cases = [c for c in load_cases(args.split) if not args.pick or c["id"] in PICK]
-    name = f"{'pick' if args.pick else args.split}_{args.system}_{re.sub(r'[^\w.-]', '-', args.model)}"
+    cases = load_cases(args.split)
+    model = config.PROVIDERS[args.provider]["model"]
+    name = f"{args.split}_{args.system}_{args.provider}_{re.sub(r'[^\w.-]', '-', model)}"
     path = RUNS / f"{name}.jsonl"
     RUNS.mkdir(parents=True, exist_ok=True)
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()] if path.exists() else []
@@ -188,7 +187,7 @@ def main() -> None:
         version = code_version()
         if rows and rows[0]["code"] != version:
             sys.exit(f"The code changed since {path.name} was started. Restore it, or move the file away for a new dev run.")
-        llm = LLM(model=args.model, patient=True)
+        llm = LLM([args.provider], patient=True)
         retriever = Retriever() if args.system == "agent" else None
         with open(path, "a", encoding="utf-8") as f:
             for case in todo:
@@ -196,7 +195,7 @@ def main() -> None:
                 if llm.unavailable:  # not the agent's fault: stop, keep the progress, do not save this case
                     print(f"Stopped at {case['id']}: {llm.unavailable}. Run the same command later to continue.")
                     break
-                row |= {"provider": llm.provider, "model": args.model, "date": date.today().isoformat(), "code": version}
+                row |= {"provider": args.provider, "model": model, "date": date.today().isoformat(), "code": version}
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")
                 f.flush()
                 rows.append(row)
@@ -218,4 +217,7 @@ def _orders() -> list[dict]:
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except LLMSetupError as error:
+        sys.exit(str(error))

@@ -5,16 +5,17 @@ import uuid
 from functools import cache
 
 from fastapi import Depends, FastAPI
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from src.agent import Agent
-from src.config import LLM_MODEL, LLM_PROVIDER
-from src.llm import LLM
+from src.config import LLM_FALLBACK, LLM_PRIMARY
+from src.llm import LLM, LLMSetupError
 from src.retrieval import Retriever
 from src.store import Store
 
-logging.basicConfig(level=logging.WARNING)
-logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.getLogger("src").setLevel(logging.INFO)  # provider, model, time and reason for switching
 
 app = FastAPI(title="Arabic support agent")
 
@@ -34,12 +35,17 @@ class ChatOut(BaseModel):
 
 @cache
 def get_agent() -> Agent:
-    return Agent(LLM(), Retriever(), Store())
+    return Agent(LLM.with_fallback(), Retriever(), Store())
+
+
+@app.exception_handler(LLMSetupError)
+def setup_error(_, error: LLMSetupError) -> JSONResponse:
+    return JSONResponse({"detail": str(error)}, status_code=503)
 
 
 @app.get("/health")
 def health() -> dict:
-    return {"status": "ok", "provider": LLM_PROVIDER, "model": LLM_MODEL}
+    return {"status": "ok", "primary": LLM_PRIMARY, "fallback": LLM_FALLBACK}
 
 
 @app.post("/chat")

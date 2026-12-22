@@ -1,0 +1,104 @@
+{
+  "id": "handoffNotify001",
+  "name": "Support handoff notification",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "nodes": [
+    {
+      "id": "a1",
+      "name": "Handoff from agent",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "support-handoff",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-handoff",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "a2",
+      "name": "Write message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const reasons = {\n  customer_asked: 'Customer asked for a person',\n  angry: 'Customer is angry',\n  staff_action: 'Needs an action only staff can do',\n  refund_review: 'Refund above the limit',\n  no_answer_in_policies: 'No answer in the policies',\n  unsupported_number: 'Answer was blocked: number not in the policies',\n  identity_check_failed: 'Order and phone did not match 3 times',\n  unclear_twice: 'Message not understood twice',\n  system_error: 'Technical error',\n};\nconst h = $json.body;\nif (!h || !h.handoff_id || !h.reason) throw new Error('Not a handoff message');\nreturn {\n  json: {\n    urgent: ['angry', 'system_error'].includes(h.reason),\n    text: [\n      `Handoff #${h.handoff_id}: ${reasons[h.reason] || h.reason}`,\n      `Order (not verified): ${h.order_number || 'none'}`,\n      `Message: ${h.last_message}`,\n      `Conversation: ${h.conversation_id}`,\n    ].join('\\n'),\n  },\n};"
+      }
+    },
+    {
+      "id": "a3",
+      "name": "Notify human",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:9000/notify",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 3000
+        }
+      }
+    },
+    {
+      "id": "a4",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        380,
+        -200
+      ],
+      "parameters": {
+        "width": 320,
+        "height": 160,
+        "content": "Replace **Notify human** with a Slack, Telegram or email node.\n\nIf it fails, the agent keeps the handoff in SQLite with notified = 0."
+      }
+    }
+  ],
+  "connections": {
+    "Handoff from agent": {
+      "main": [
+        [
+          {
+            "node": "Write message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write message": {
+      "main": [
+        [
+          {
+            "node": "Notify human",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
