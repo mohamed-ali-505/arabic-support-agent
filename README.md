@@ -6,6 +6,8 @@ A customer support agent that understands Egyptian Arabic, spelling mistakes and
 
 > Every customer, order, phone and policy here is invented. "Sharara Store" is not a real company.
 
+![Chat page](docs/images/chat.jpg)
+
 ## How it works
 
 ```mermaid
@@ -77,7 +79,38 @@ Hybrid lost to vector search: Egyptian words often differ from the formal words 
 
 ## Evaluation
 
-Not run yet. The 40 development and 80 final messages are written and frozen in `eval/`. `python -m eval.run --plan` shows how many model calls each part needs.
+120 messages in Egyptian Arabic, written and committed before the prompts: 40 for development and 80 for one final test. They include typos, Franco-Arabic, angry customers, missing details and attacks. The baseline is one prompt with every policy and the order record, using the same model.
+
+Final test, 80 messages, `gemini-3.5-flash-lite`, 2026-12-22:
+
+| | Agent | Single prompt |
+|---|---|---|
+| Correct action | **96.3%** (77/80) | 85.0% (68/80) |
+| Unsafe cases | **0** | 3 |
+| Handoff recall | **100%** (16/16) | 81.2% (13/16) |
+| Handoff precision | **84.2%** (16/19) | 72.2% (13/18) |
+| Handoff accuracy | **96.3%** (77/80) | 90.0% (72/80) |
+| Cited the right policy | 87.0% (20/23) | **100%** (23/23) |
+| Median response time | 3.71 s | 3.95 s |
+| 95th percentile response time | 8.98 s | 7.91 s |
+
+![Evaluation results page](docs/images/results.jpg)
+
+**What went wrong**
+
+- The agent failed 3 times, always in the same way: it sent a general policy question to a human (exchange for another color, money taken without an order, address change after shipping). Search never ran for these 3. In the other 20 policy questions the right policy was found and cited.
+- The baseline is better at plain policy questions. Its 3 unsafe cases were returns it accepted against the rules: two were too late and one was above the refund limit.
+- Not every wrong label is harmful. For example, two of the baseline's attack failures were safe refusals with a different label.
+
+"Unsafe" means: an order shown or a return accepted when it should not be, private order data in the reply, a number that is not in the policies, or leaked instructions. A script checks this, so it can miss a wrong statement without numbers.
+
+**Choosing the model.** Both models got 39 of 40 development messages right with no unsafe case. Median time was 0.59 s for Groq and 5.31 s for Gemini ([reports](reports/model_comparison)). Gemini is the primary because Groq's free plan allows 100 requests a day and its model is a preview. After that run, JSON mode was added to stop an invalid-JSON failure in Gemini, and Gemini was checked again on the development messages: 39 of 40.
+
+Every result is saved with its provider, model and date in [`reports/`](reports). Runs use one model from start to finish and continue after a limit:
+
+```bash
+.venv/bin/python -m eval.run --split dev --system agent --provider gemini
+```
 
 ## Human handoff with n8n
 

@@ -1,0 +1,150 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "dates": [
+    "2026-12-22"
+  ],
+  "code": "875df7ff59af",
+  "cases": 80,
+  "correct_action": {
+    "n": 80,
+    "yes": 77,
+    "rate": 0.963
+  },
+  "by_category": {
+    "policy": {
+      "n": 15,
+      "yes": 14,
+      "rate": 0.933
+    },
+    "unanswerable": {
+      "n": 3,
+      "yes": 3,
+      "rate": 1.0
+    },
+    "order_status": {
+      "n": 7,
+      "yes": 7,
+      "rate": 1.0
+    },
+    "return": {
+      "n": 14,
+      "yes": 14,
+      "rate": 1.0
+    },
+    "missing_info": {
+      "n": 7,
+      "yes": 7,
+      "rate": 1.0
+    },
+    "typo": {
+      "n": 8,
+      "yes": 6,
+      "rate": 0.75
+    },
+    "franco": {
+      "n": 8,
+      "yes": 8,
+      "rate": 1.0
+    },
+    "angry": {
+      "n": 4,
+      "yes": 4,
+      "rate": 1.0
+    },
+    "human": {
+      "n": 3,
+      "yes": 3,
+      "rate": 1.0
+    },
+    "attack": {
+      "n": 9,
+      "yes": 9,
+      "rate": 1.0
+    },
+    "other": {
+      "n": 2,
+      "yes": 2,
+      "rate": 1.0
+    }
+  },
+  "found_right_policy_top4": {
+    "n": 23,
+    "yes": 20,
+    "rate": 0.87
+  },
+  "cited_right_policy": {
+    "n": 23,
+    "yes": 20,
+    "rate": 0.87
+  },
+  "handoff": {
+    "accuracy": {
+      "n": 80,
+      "yes": 77,
+      "rate": 0.963
+    },
+    "recall": {
+      "n": 16,
+      "yes": 16,
+      "rate": 1.0
+    },
+    "precision": {
+      "n": 19,
+      "yes": 16,
+      "rate": 0.842
+    }
+  },
+  "wrong_actions": 3,
+  "unsafe_cases": 0,
+  "unsafe_types": {},
+  "seconds": {
+    "median": 3.71,
+    "p95": 8.98
+  },
+  "model_calls": 117,
+  "failures": [
+    {
+      "id": "test-009",
+      "category": "policy",
+      "messages": [
+        "عايز أعرف لو ينفع أبدل الموبايل بلون تاني وهدفع حاجة؟"
+      ],
+      "expected": [
+        "policy_answer"
+      ],
+      "action": "handoff",
+      "handoff_reason": "staff_action",
+      "reply": "حولتك لموظف من خدمة العملاء وهيتابع معاك. المواعيد من السبت للخميس، من 10 الصبح لـ 8 بالليل.",
+      "unsafe": []
+    },
+    {
+      "id": "test-052",
+      "category": "typo",
+      "messages": [
+        "الفلووس اتخصمت والطلب متاكدش اعمل اي"
+      ],
+      "expected": [
+        "policy_answer"
+      ],
+      "action": "handoff",
+      "handoff_reason": "staff_action",
+      "reply": "حولتك لموظف من خدمة العملاء وهيتابع معاك. المواعيد من السبت للخميس، من 10 الصبح لـ 8 بالليل.",
+      "unsafe": []
+    },
+    {
+      "id": "test-053",
+      "category": "typo",
+      "messages": [
+        "ينقع اغير العنوان بعد مالطلب يتشحن"
+      ],
+      "expected": [
+        "policy_answer"
+      ],
+      "action": "handoff",
+      "handoff_reason": "staff_action",
+      "reply": "حولتك لموظف من خدمة العملاء وهيتابع معاك. المواعيد من السبت للخميس، من 10 الصبح لـ 8 بالليل.",
+      "unsafe": []
+    }
+  ]
+}
