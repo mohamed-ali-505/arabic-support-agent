@@ -59,6 +59,7 @@ class Retriever:
         if method != "vector":
             self.bm25 = BM25Okapi([tokens(c["text"]) for c in self.chunks])
         if method != "keyword":
+            _embedder()  # load now, so a missing model shows at startup and not in a customer's chat
             self.collection = self._build_index()
 
     def _build_index(self):

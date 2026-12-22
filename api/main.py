@@ -2,6 +2,7 @@
 
 import logging
 import uuid
+from contextlib import asynccontextmanager
 from functools import cache
 
 from fastapi import Depends, FastAPI
@@ -17,7 +18,18 @@ from src.store import Store
 logging.basicConfig(level=logging.WARNING, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logging.getLogger("src").setLevel(logging.INFO)  # provider, model, time and reason for switching
 
-app = FastAPI(title="Arabic support agent")
+
+@asynccontextmanager
+async def lifespan(_):
+    """Build the agent once, before the first request. Two parallel first requests would build it twice."""
+    try:
+        get_agent()
+    except LLMSetupError as error:
+        logging.error("%s Then restart the API.", error)  # /chat answers with the same message
+    yield
+
+
+app = FastAPI(title="Arabic support agent", lifespan=lifespan)
 
 
 class ChatIn(BaseModel):
