@@ -1,0 +1,25 @@
+# Secrets and local settings
+.env
+.claude/
+
+# Private notes
+STUDY_GUIDE.md
+CV_NOTES.md
+*_private.md
+
+# Local databases and vector index
+data/*.db
+data/*.db-*
+data/index/
+
+# Model files
+*.gguf
+*.safetensors
+models/
+
+# Python and system
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
